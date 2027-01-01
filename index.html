@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanatan Mandir - Bhakti Se Hi Shakti Hai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', 'Tiro Devanagari Hindi', sans-serif;
+            background-color: #2b0000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ================= HEADER & BANNER ================= */
+        .banner-container {
+            width: 100%;
+            position: relative;
+            background: #2b0000;
+        }
+
+        /* Navbar Overlay (Top) */
+        .navbar {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 25px;
+            background: linear-gradient(180deg, rgba(60,0,0,0.9) 0%, rgba(60,0,0,0.4) 100%);
+            z-index: 10;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .om-symbol { font-size: 32px; color: #ffd700; font-weight: bold; text-shadow: 0 0 8px #ff8c00; }
+        .logo-text h1 { font-size: 20px; color: #ffd700; }
+        .logo-text p { font-size: 9px; color: #fff; }
+
+        nav ul { display: flex; list-style: none; gap: 10px; align-items: center; }
+        nav ul li a {
+            color: #fff; text-decoration: none; font-size: 12px;
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+            padding: 4px 8px; border-radius: 6px; transition: 0.3s;
+        }
+        nav ul li a i { font-size: 15px; color: #ffd700; }
+        nav ul li a:hover, nav ul li a.active {
+            background: rgba(255, 215, 0, 0.2);
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .live-btn {
+            background: #800000; border: 1.5px solid #ffd700; color: #fff;
+            padding: 6px 12px; border-radius: 20px; font-size: 11px;
+            display: flex; align-items: center; gap: 6px; cursor: pointer;
+        }
+        .live-dot { width: 8px; height: 8px; background: red; border-radius: 50%; box-shadow: 0 0 6px red; }
+
+        /* Banner Image */
+        .header-banner {
+            width: 100%;
+            display: block;
+            min-height: 180px;
+            object-fit: cover;
+        }
+
+        /* ================= PRAMUKH MANDIR CARDS ================= */
+        .temples-section {
+            background: linear-gradient(180deg, #3a0000, #1a0000);
+            padding: 20px 20px 40px;
+            border-top: 3px solid #ffd700;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .temple-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Clickable Card Link */
+        .temple-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .temple-card {
+            background: linear-gradient(180deg, #7a0000, #3a0000);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .temple-card-link:hover .temple-card {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 0 25px #ffd700, 0 0 10px #ff8c00;
+            border-color: #fff;
+        }
+
+        .temple-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #ffb700;
+            margin-bottom: 8px;
+            transition: 0.3s;
+        }
+
+        .temple-card-link:hover .temple-card img {
+            filter: brightness(1.1);
+        }
+
+        .temple-card h4 {
+            font-size: 15px;
+            color: #fff;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        .btn-darshan {
+            background: linear-gradient(90deg, #ffb700, #ff7b00);
+            color: #3a0000;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            pointer-events: none; /* Click parent link se hoga */
+        }
+
+        /* ================= INFO CARDS ROW ================= */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1fr;
+            gap: 15px;
+            max-width: 1400px;
+            margin: 25px auto 0;
+            padding: 0 20px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #4a0000, #2b0000);
+            border: 2px solid #ffd700;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+        }
+
+        .info-card h3 {
+            font-size: 15px;
+            color: #ffd700;
+            border-bottom: 1px solid rgba(255,215,0,0.3);
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timing-list { list-style: none; font-size: 13px; }
+        .timing-list li {
+            display: flex; justify-content: space-between;
+            padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);
+        }
+        .timing-list li span:first-child { color: #ffd700; font-weight: 600; }
+
+        .card-content-row { display: flex; gap: 10px; align-items: center; }
+        .card-content-row img {
+            width: 80px; height: 80px; object-fit: cover;
+            border-radius: 8px; border: 1px solid #ffd700;
+        }
+        .card-text p { font-size: 12px; line-height: 1.4; margin-bottom: 6px; }
+        .btn-small {
+            background: #ffd700; color: #3a0000; border: none;
+            padding: 4px 12px; border-radius: 15px; font-size: 11px;
+            font-weight: 700; cursor: pointer;
+        }
+
+        .diya-card {
+            text-align: center;
+            background: linear-gradient(180deg, #3a0000, #1a0000);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+        .diya-icon { font-size: 40px; margin-bottom: 5px; filter: drop-shadow(0 0 10px orange); }
+        .diya-card p { font-size: 14px; color: #ffd700; margin-bottom: 10px; font-weight: 600; }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #1a0000;
+            border-top: 2px solid #ffd700;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #ffd700;
+        }
+        .social-icons { display: flex; gap: 15px; font-size: 18px; }
+        .social-icons i { cursor: pointer; transition: 0.3s; }
+        .social-icons i:hover { color: #fff; transform: scale(1.2); }
+        .footer-center { font-weight: 600; letter-spacing: 1px; }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 1200px) {
+            .temple-grid { grid-template-columns: repeat(4, 1fr); }
+            .info-grid { grid-template-columns: 1fr 1fr; }
+            nav ul { display: none; } /* Mobile me menu hide, baad me hamburger */
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 5px 10px; flex-wrap: wrap; gap: 5px; }
+            .header-banner { min-height: auto; }
+            .temple-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .info-grid { grid-template-columns: 1fr; }
+            .temple-card img { height: 120px; }
+            .temple-card h4 { font-size: 13px; }
+            footer { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER BANNER ================= -->
+    <div class="banner-container">
+        <!-- Navbar Overlay -->
+        <div class="navbar">
+            <div class="logo-area">
+                <div class="om-symbol">ॐ</div>
+                <div class="logo-text">
+                    <h1>Sanatan Mandir</h1>
+                    <p>|| Bhakti Se Hi Shakti Hai ||</p>
+                </div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active"><i class="fa-solid fa-house"></i>Home</a></li>
+                    <li><a href="#temples"><i class="fa-solid fa-place-of-worship"></i>All Temples</a></li>
+                    <li><a href="#"><i class="fa-solid fa-eye"></i>Daily Darshan</a></li>
+                    <li><a href="#"><i class="fa-solid fa-fire"></i>Aarti</a></li>
+                    <li><a href="#"><i class="fa-solid fa-music"></i>Bhajan</a></li>
+                    <li><a href="#"><i class="fa-solid fa-calendar-days"></i>Festivals</a></li>
+                    <li><a href="#"><i class="fa-solid fa-image"></i>Gallery</a></li>
+                    <li><a href="#"><i class="fa-solid fa-circle-info"></i>About</a></li>
+                    <li><a href="#"><i class="fa-solid fa-envelope"></i>Contact</a></li>
+                </ul>
+            </nav>
+
+            <button class="live-btn">
+                <span class="live-dot"></span> Live Darshan <i class="fa-solid fa-tower-broadcast"></i>
+            </button>
+        </div>
+
+        <!-- Apni Banner Image Yahan Lagayein -->
+        <img src="images/banner.jpg" alt="Sanatan Mandir Banner" class="header-banner">
+    </div>
+
+    <!-- ================= PRAMUKH MANDIR ================= -->
+    <section class="temples-section" id="temples">
+        <div class="temple-grid">
+
+            <!-- 1. Ganesh Ji -->
+            <a href="ganesh.html" class="temple-card-link">
+                <div class="temple-card">
+                    <img src="images/ganesh.jpg" alt="श्री गणेश जी">
+                    <h4>श्री गणेश जी</h4>
+                    <button class="btn-darshan">दर्शन करें »</button>
+                </div>
+            </a>
+
+            <!-- 2. Shiv Ji -->
+            <a href="shiv.html" class="temple-card-link">
+                <div class="temple-card">
+                    <img src="images/shiv.jpg" alt="श्री शिव जी">
+                    <h4>श्री शिव जी</h4>
+                    <button class="btn-darshan">दर्शन करें »</button>
+                </div>
+            </a>
+
+            <!-- 3. Radha Krishna -->
+            <a href="radha-krishna.html" class="temple-card-link">
+                <div class="temple-card">
+                    <img src="images/radha-krishna.jpg" alt="श्री राधा कृष्ण">
+                    <h4>श्री राधा कृष्ण</h4>
+                    <button class="btn-darshan">दर्शन करें »</button>
+                </div>
+            </a>
+
+            <!-- 4. Hanuman Ji -->
+            <a href="hanuman.html" class="temple-card-link">
+                <div class="temple-card">
+                    <img src="images/hanuman.jpg" alt="श्री हनुमान जी">
+                    <h4>श्री हनुमान जी</h4>
+                    <button class="btn-darshan">दर्शन करें »</button>
+                </div>
+            </a>
+
+            <!-- 5. Saraswati Maa -->
+            <a href="saraswati.html" class="temple-card-link">
+                <div class="temple-card">
+                    <img src="images/saraswati.jpg" alt="माँ सरस्वती">
+                    <h4>माँ सरस्वती</h4>
+                    <button class="btn-darshan">दर्शन करें »</button>
+                </div>
+            </a>
+
+            <!-- 6. Durga Maa -->
+            <a href="durga.html" class="temple-card-link">
+                <div class="temple-card">
+                    <img src="images/durga.jpg" alt="माँ दुर्गा">
+                    <h4>माँ दुर्गा</h4>
+                    <button class="btn-darshan">दर्शन करें »</button>
+                </div>
+            </a>
+
+            <!-- 7. Bhagwan Vishnu -->
+            <a href="vishnu.html" class="temple-card-link">
+                <div class="temple-card">
+                    <img src="images/vishnu.jpg" alt="भगवान विष्णु">
+                    <h4>भगवान विष्णु</h4>
+                    <button class="btn-darshan">दर्शन करें »</button>
+                </div>
+            </a>
+
+            <!-- 8. Lakshmi Maa -->
+            <a href="lakshmi.html" class="temple-card-link">
+                <div class="temple-card">
+                    <img src="images/lakshmi.jpg" alt="माँ लक्ष्मी">
+                    <h4>माँ लक्ष्मी</h4>
+                    <button class="btn-darshan">दर्शन करें »</button>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ================= INFO SECTION ================= -->
+    <section class="info-grid">
+        <!-- Timing -->
+        <div class="info-card">
+            <h3><i class="fa-regular fa-clock"></i> आज का दर्शन समय</h3>
+            <ul class="timing-list">
+                <li><span>🪔 मंगला आरती</span> <span>05:00 AM – 06:00 AM</span></li>
+                <li><span>🪔 श्रृंगार दर्शन</span> <span>07:00 AM – 12:00 PM</span></li>
+                <li><span>🪔 संध्या आरती</span> <span>06:00 PM – 07:00 PM</span></li>
+                <li><span>🪔 शयन आरती</span> <span>09:00 PM – 09:30 PM</span></li>
+            </ul>
+        </div>
+
+        <!-- Inspiration -->
+        <div class="info-card">
+            <h3><i class="fa-solid fa-star"></i> आज की प्रेरणा</h3>
+            <div class="card-content-row">
+                <img src="images/radha-krishna.jpg" alt="Krishna">
+                <div class="card-text">
+                    <p>“मन को भगवान में लगाओ, सभी दुख दूर हो जायेंगे।”</p>
+                    <p style="color:#ffd700; font-weight:bold;">|| श्री कृष्ण ||</p>
+                    <button class="btn-small">और पढ़ें »</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Festival -->
+        <div class="info-card">
+            <h3><i class="fa-solid fa-calendar-check"></i> आगामी त्योहार</h3>
+            <div class="card-content-row">
+                <img src="images/ganesh.jpg" alt="Ganesh">
+                <div class="card-text">
+                    <p style="font-weight:bold; color:#ffd700;">गणेश चतुर्थी महोत्सव</p>
+                    <p>📅 27 अगस्त 2026</p>
+                    <button class="btn-small">विवरण देखें »</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diya -->
+        <div class="info-card diya-card">
+            <div class="diya-icon">🪔</div>
+            <p>एक दीपक भगवान के नाम</p>
+            <button class="btn-darshan" style="width:auto; padding:6px 18px;">दीप जलाएं »</button>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="social-icons">
+            <i class="fa-brands fa-youtube"></i>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-x-twitter"></i>
+        </div>
+        <div class="footer-center">🪷 || ॐ शान्तिः ॐ शान्तिः ॐ शान्तिः || 🪷</div>
+        <div>सदा सुखी रहें, सदैव भक्तिमय रहें... 🙏</div>
+    </footer>
+
+</body>
+</html>
