@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>श्री राधा-कृष्ण मंदिर - दर्शन, आरती और दान</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --krishna-dark: #0b132b;
+            --krishna-blue: #1c3f94;
+            --krishna-light: #2e5cb8;
+            --peacock-green: #0f6b5c;
+            --gold: #ffd700;
+            --gold-dim: #b8860b;
+            --cream: #fdf5e6;
+            --text-light: #fff8e7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', 'Tiro Devanagari Hindi', serif;
+            background: var(--krishna-dark);
+            color: var(--text-light);
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ================= TEMPLE SCENE ================= */
+        .temple-scene {
+            position: relative;
+            width: 100vw;
+            height: 100dvh;
+            overflow: hidden;
+            background: #050a18;
+        }
+
+        .temple-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+        }
+
+        /* राधा-कृष्ण जी के पीछे दिव्य प्रकाश (नीला-सुनहरा) */
+        .divine-glow {
+            position: absolute;
+            top: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.35) 0%, rgba(30, 80, 200, 0.2) 40%, transparent 70%);
+            z-index: 2;
+            pointer-events: none;
+            animation: glowPulse 3s infinite alternate;
+        }
+        @keyframes glowPulse {
+            0% { opacity: 0.5; transform: translateX(-50%) scale(0.9); }
+            100% { opacity: 0.9; transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* मूर्ति पर क्लिक करने का हॉटस्पॉट */
+        .idol-hotspot {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 32%;
+            height: 58%;
+            z-index: 5;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .idol-hotspot:hover {
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        /* ================= TOP UI ================= */
+        .top-ui {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .top-ui > * { pointer-events: auto; }
+
+        .home-btn {
+            background: var(--krishna-blue);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 16px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.7);
+            transition: 0.3s;
+        }
+        .home-btn:hover { background: var(--gold); color: var(--krishna-dark); }
+
+        .bhakti-mode-btn {
+            background: var(--peacock-green);
+            border: 2px solid var(--gold);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.7);
+        }
+        .bhakti-mode-btn .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #00ff00; box-shadow: 0 0 8px #00ff00;
+        }
+        .bhakti-mode-btn.off .dot { background: #ff4444; box-shadow: 0 0 8px #ff4444; }
+
+        /* ================= मंत्र पैनल ================= */
+        .mantra-panel {
+            position: absolute;
+            top: 22%;
+            right: 3%;
+            width: 290px;
+            background: rgba(11, 19, 43, 0.88);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 15px;
+            z-index: 15;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+        }
+        .mantra-panel h3 {
+            color: var(--gold);
+            font-size: 18px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255,215,0,0.3);
+            padding-bottom: 5px;
+        }
+        .mantra-panel p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #fff;
+            font-family: 'Tiro Devanagari Hindi', serif;
+        }
+
+        /* ================= आरती बटन ================= */
+        .aarti-btn-container {
+            position: absolute;
+            bottom: 7%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+        }
+        .aarti-btn {
+            background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b);
+            color: var(--krishna-dark);
+            border: 2px solid #fff;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        .aarti-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px #ffd700;
+        }
+        .aarti-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* ================= आरती थाली ================= */
+        .aarti-thali {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            z-index: 12;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .aarti-thali.active {
+            opacity: 1;
+            animation: spinThali 3s linear infinite;
+        }
+        .aarti-thali.paused {
+            animation-play-state: paused;
+        }
+        @keyframes spinThali {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        .aarti-thali::before {
+            content: "";
+            position: absolute;
+            inset: -25px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,215,0,0.45) 0%, transparent 70%);
+            animation: glowPulse 1s infinite alternate;
+        }
+        .aarti-thali img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px gold);
+        }
+
+        /* ================= दान पेटी (राधा-कृष्ण दान पेटी) ================= */
+        .donation-box {
+            position: absolute;
+            bottom: 12%;
+            right: 8%;
+            width: 150px;
+            height: 105px;
+            background: linear-gradient(145deg, #1c3f94, #0b132b);
+            border: 3px solid var(--gold);
+            border-radius: 12px 12px 20px 20px;
+            z-index: 6;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), inset 0 0 10px rgba(0,0,0,0.8);
+            transition: 0.3s;
+        }
+        .donation-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--gold);
+        }
+        .donation-box::before {
+            content: "🪙";
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+        .donation-box span {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 1px 1px 2px #000;
+        }
+        .donation-box::after {
+            content: "राधा-कृष्ण दान पेटी";
+            position: absolute;
+            top: -25px;
+            font-size: 11px;
+            color: var(--gold);
+            background: var(--krishna-dark);
+            padding: 2px 8px;
+            border-radius: 10px;
+            border: 1px solid var(--gold);
+            white-space: nowrap;
+        }
+
+        /* ================= ऑडियो प्लेयर ================= */
+        .audio-player-bar {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(11, 19, 43, 0.88);
+            border: 1.5px solid var(--gold);
+            border-radius: 12px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 25;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px rgba(0,0,0,0.8);
+            max-width: 90vw;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.4s;
+            pointer-events: none;
+        }
+        .audio-player-bar.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .audio-btn {
+            background: var(--gold);
+            border: none;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; color: var(--krishna-dark);
+            transition: 0.2s;
+        }
+        .audio-btn:hover { transform: scale(1.1); }
+        .audio-progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--gold);
+        }
+        .audio-progress-wrap input[type="range"] {
+            accent-color: var(--gold);
+            cursor: pointer;
+            width: 120px;
+        }
+        #aartiTimeDisplay { font-family: monospace; min-width: 85px; text-align: center; }
+
+        /* ================= एक्स्ट्रा कंट्रोल्स ================= */
+        .extra-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 25;
+        }
+        .ctrl-btn {
+            background: var(--krishna-blue);
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0,0,0,0.7);
+            transition: 0.3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .ctrl-btn:hover { background: var(--gold); color: var(--krishna-dark); transform: scale(1.1); }
+
+        /* ================= गिरती पंखुड़ियां / मोरपंख ================= */
+        .petals-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 8;
+            overflow: hidden;
+        }
+        .petal {
+            position: absolute;
+            top: -30px;
+            font-size: 20px;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ================= दान फॉर्म (Modal) ================= */
+        .donation-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .donation-modal-overlay.active { display: flex; }
+
+        .donation-modal {
+            background: linear-gradient(145deg, #1c3f94, #0b132b);
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 420px;
+            padding: 25px 20px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+            text-align: center;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: var(--text-light);
+        }
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 12px; right: 15px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-modal-btn:hover { background: var(--gold); color: var(--krishna-dark); }
+
+        .modal-om {
+            font-size: 36px; color: var(--gold);
+            text-shadow: 0 0 10px #ff8c00;
+            margin-bottom: 5px;
+        }
+        .donation-modal h2 {
+            color: var(--gold);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .modal-god-img {
+            width: 95px; height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            margin: 5px auto 10px;
+            display: block;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+        .modal-temple-name {
+            font-size: 16px; color: #fff; font-weight: 600;
+        }
+        .modal-msg {
+            font-size: 12px; color: #ffddaa;
+            margin: 8px 0 15px;
+        }
+
+        .amount-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .amount-btn {
+            background: var(--cream);
+            color: var(--krishna-dark);
+            border: 2px solid transparent;
+            padding: 8px 4px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .amount-btn:hover, .amount-btn.selected {
+            background: var(--gold);
+            border-color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 0 10px var(--gold);
+        }
+        .custom-amount-input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid var(--gold-dim);
+            background: var(--cream);
+            color: var(--krishna-dark);
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            outline: none;
+        }
+        .custom-amount-input:focus { border-color: var(--gold); }
+
+        .validation-msg {
+            color: #ff6b6b;
+            font-size: 12px;
+            min-height: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .proceed-donate-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            color: var(--krishna-dark);
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
+            transition: 0.3s;
+        }
+        .proceed-donate-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px #ffd700;
+        }
+
+        /* ================= मोबाइल रिस्पॉन्सिव ================= */
+        @media (max-width: 768px) {
+            .mantra-panel {
+                top: auto;
+                bottom: 22%;
+                right: 50%;
+                transform: translateX(50%);
+                width: 85%;
+                padding: 10px;
+            }
+            .mantra-panel h3 { font-size: 14px; }
+            .mantra-panel p { font-size: 13px; }
+
+            .aarti-btn { padding: 10px 22px; font-size: 15px; }
+            .aarti-btn-container { bottom: 5%; }
+
+            .audio-player-bar {
+                bottom: 70px;
+                left: 10px; right: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .extra-controls { bottom: 15px; right: 10px; }
+            .ctrl-btn { width: 36px; height: 36px; font-size: 15px; }
+
+            .donation-box {
+                width: 105px; height: 80px;
+                bottom: 18%;
+                right: 5%;
+            }
+            .donation-box span { font-size: 11px; }
+            .donation-box::before { font-size: 20px; }
+            .donation-box::after { font-size: 9px; top: -20px; }
+
+            .amount-grid { grid-template-columns: repeat(3, 1fr); }
+            .donation-modal { max-height: 90dvh; overflow-y: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= मुख्य राधा-कृष्ण मंदिर दृश्य ================= -->
+    <div class="temple-scene" id="templeScene">
+
+        <!-- राधा-कृष्ण मंदिर की मुख्य इमेज (PNG) -->
+        <img src="images/radha-krishna-temple-bg.png" alt="श्री राधा-कृष्ण मंदिर" class="temple-bg" id="templeBg">
+
+        <!-- दिव्य प्रकाश -->
+        <div class="divine-glow"></div>
+
+        <!-- मूर्ति पर क्लिक हॉटस्पॉट -->
+        <div class="idol-hotspot" id="idolHotspot" title="राधा-कृष्ण जी की मूर्ति - दान करने के लिए क्लिक करें"></div>
+
+        <!-- गिरती पंखुड़ियां/मोरपंख -->
+        <div class="petals-container" id="petalsContainer"></div>
+
+        <!-- ऊपर के बटन -->
+        <div class="top-ui">
+            <a href="index.html" class="home-btn">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <button class="bhakti-mode-btn" id="bhaktiModeBtn">
+                <i class="fa-solid fa-music"></i> Bhakti Mode : <span id="bhaktiStatus">ON</span>
+                <span class="dot"></span>
+            </button>
+        </div>
+
+        <!-- राधा-कृष्ण मंत्र पैनल -->
+        <div class="mantra-panel">
+            <h3>|| श्री राधा-कृष्णाय नमः ||</h3>
+            <p id="mantraText">
+                ॐ कृष्णाय वासुदेवाय<br>
+                हरये परमात्मने ।<br>
+                प्रणतः क्लेशनाशाय<br>
+                गोविन्दाय नमो नमः ॥
+            </p>
+        </div>
+
+        <!-- आरती थाली (PNG) -->
+        <div class="aarti-thali" id="aartiThali">
+            <img src="images/radha-krishna-thali.png" alt="आरती थाली" onerror="this.src='images/ganesh-thali.png'">
+        </div>
+
+        <!-- आरती बटन -->
+        <div class="aarti-btn-container">
+            <button class="aarti-btn" id="aartiBtn">
+                <i class="fa-solid fa-fire"></i> आरती करें »
+            </button>
+        </div>
+
+        <!-- राधा-कृष्ण दान पेटी -->
+        <div class="donation-box" id="donationBox" title="राधा-कृष्ण दान पेटी - क्लिक करें">
+            <span>दान करें</span>
+        </div>
+
+        <!-- ऑडियो प्लेयर -->
+        <div class="audio-player-bar" id="audioPlayerBar">
+            <button class="audio-btn" id="playPauseBtn"><i class="fa-solid fa-pause"></i></button>
+            <button class="audio-btn" id="stopBtn"><i class="fa-solid fa-stop"></i></button>
+            <div class="audio-progress-wrap">
+                <input type="range" id="audioProgress" min="0" max="100" value="0">
+                <span id="aartiTimeDisplay">00:00 / 00:00</span>
+            </div>
+            <div class="audio-progress-wrap">
+                <i class="fa-solid fa-volume-high"></i>
+                <input type="range" id="audioVolume" min="0" max="1" step="0.05" value="1" style="width:70px;">
+            </div>
+        </div>
+
+        <!-- एक्स्ट्रा कंट्रोल्स -->
+        <div class="extra-controls">
+            <button class="ctrl-btn" id="bellBtn" title="घंटी बजाएं"><i class="fa-solid fa-bell"></i></button>
+            <button class="ctrl-btn" id="shankhBtn" title="शंख बजाएं"><i class="fa-solid fa-wind"></i></button>
+            <button class="ctrl-btn" id="fullscreenBtn" title="फुलस्क्रीन"><i class="fa-solid fa-expand"></i></button>
+        </div>
+    </div>
+
+    <!-- ================= दान फॉर्म (Modal) ================= -->
+    <div class="donation-modal-overlay" id="donationModalOverlay">
+        <div class="donation-modal">
+            <button class="close-modal-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="modal-om">ॐ</div>
+            <h2>श्रद्धापूर्वक दान करें</h2>
+            <img src="images/radha-krishna-idol.png" alt="श्री राधा-कृष्ण" class="modal-god-img" id="modalGodImg">
+            <div class="modal-temple-name" id="modalTempleName">श्री राधा-कृष्ण मंदिर</div>
+            <p class="modal-msg">आपका छोटा सा सहयोग भी मंदिर की सेवा में महत्वपूर्ण है।</p>
+
+            <div class="amount-grid">
+                <button class="amount-btn" data-amount="11">₹11</button>
+                <button class="amount-btn" data-amount="21">₹21</button>
+                <button class="amount-btn" data-amount="51">₹51</button>
+                <button class="amount-btn" data-amount="101">₹101</button>
+                <button class="amount-btn" data-amount="501">₹501</button>
+                <button class="amount-btn" data-amount="1001">₹1001</button>
+                <button class="amount-btn" data-amount="2100">₹2100</button>
+            </div>
+
+            <input type="number" id="customAmount" class="custom-amount-input" placeholder="अपनी इच्छा से राशि दर्ज करें (₹)">
+            <div class="validation-msg" id="validationMsg"></div>
+
+            <button class="proceed-donate-btn" id="proceedDonateBtn">आगे बढ़ें »</button>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        /**
+         * श्री राधा-कृष्ण मंदिर - Interactive Engine
+         */
+
+        // ---------- CONFIG ----------
+        const CONFIG = {
+            templeName: 'श्री राधा-कृष्ण मंदिर',
+            audioSrc: 'audio/radha-krishna-aarti.mp3',
+            donationImg: 'images/radha-krishna-idol.png'
+        };
+
+        // ---------- DOM ELEMENTS ----------
+        const thali = document.getElementById('aartiThali');
+        const aartiBtn = document.getElementById('aartiBtn');
+        const audioBar = document.getElementById('audioPlayerBar');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const progress = document.getElementById('audioProgress');
+        const timeDisplay = document.getElementById('aartiTimeDisplay');
+        const volume = document.getElementById('audioVolume');
+        const modal = document.getElementById('donationModalOverlay');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const customAmountInput = document.getElementById('customAmount');
+        const validationMsg = document.getElementById('validationMsg');
+        const proceedDonateBtn = document.getElementById('proceedDonateBtn');
+        const donationBox = document.getElementById('donationBox');
+        const idolHotspot = document.getElementById('idolHotspot');
+        const bhaktiModeBtn = document.getElementById('bhaktiModeBtn');
+        const bhaktiStatus = document.getElementById('bhaktiStatus');
+        const petalsContainer = document.getElementById('petalsContainer');
+
+        const audio = new Audio(CONFIG.audioSrc);
+        audio.preload = 'metadata';
+
+        let isAartiRunning = false;
+        let isPaused = false;
+        let donationTimer = null;
+        let bhaktiModeOn = true;
+
+        // ---------- 1. गिरती पंखुड़ियां (राधा-कृष्ण के लिए मोरपंख और फूल) ----------
+        function createPetals() {
+            const flowers = ['🪶', '🦚', '🌸', '🪷', '🌼', '💮'];
+            for (let i = 0; i < 12; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = flowers[i % flowers.length];
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (5 + Math.random() * 6) + 's';
+                petal.style.animationDelay = (Math.random() * 5) + 's';
+                petal.style.fontSize = (14 + Math.random() * 12) + 'px';
+                petalsContainer.appendChild(petal);
+            }
+        }
+        createPetals();
+
+        // ---------- 2. आरती सिस्टम ----------
+        function startAarti() {
+            if (isAartiRunning && !isPaused) return;
+
+            stopAllSounds();
+
+            isAartiRunning = true;
+            isPaused = false;
+
+            thali.classList.add('active');
+            thali.classList.remove('paused');
+            audioBar.classList.add('visible');
+            aartiBtn.disabled = true;
+            playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+
+            audio.play().catch(err => {
+                console.warn('Audio play failed:', err);
+                alert('ऑडियो फाइल नहीं मिली। कृपया audio/radha-krishna-aarti.mp3 जांचें।');
+            });
+        }
+
+        function togglePlayPause() {
+            if (!isAartiRunning) return;
+
+            if (audio.paused) {
+                audio.play();
+                isPaused = false;
+                thali.classList.remove('paused');
+                playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+            } else {
+                audio.pause();
+                isPaused = true;
+                thali.classList.add('paused');
+                playPauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+            }
+        }
+
+        function stopAarti() {
+            audio.pause();
+            audio.currentTime = 0;
+            isAartiRunning = false;
+            isPaused = false;
+
+            thali.classList.remove('active', 'paused');
+            audioBar.classList.remove('visible');
+            aartiBtn.disabled = false;
+            progress.value = 0;
+            updateTimeDisplay(0);
+            clearTimeout(donationTimer);
+        }
+
+        function onAartiEnded() {
+            thali.classList.remove('active', 'paused');
+            audioBar.classList.remove('visible');
+            aartiBtn.disabled = false;
+            isAartiRunning = false;
+            isPaused = false;
+
+            donationTimer = setTimeout(() => {
+                openDonationModal('aarti-complete');
+            }, 2000);
+        }
+
+        function updateProgress() {
+            if (!audio.duration) return;
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progress.value = percent;
+            updateTimeDisplay(audio.currentTime);
+        }
+
+        function updateDuration() {
+            updateTimeDisplay(0, audio.duration);
+        }
+
+        function seekAudio() {
+            if (!audio.duration) return;
+            audio.currentTime = (progress.value / 100) * audio.duration;
+        }
+
+        function changeVolume() {
+            audio.volume = volume.value;
+        }
+
+        function updateTimeDisplay(current, duration = null) {
+            const cur = formatTime(current);
+            const dur = duration ? formatTime(duration) : formatTime(audio.duration || 0);
+            timeDisplay.textContent = `${cur} / ${dur}`;
+        }
+
+        function formatTime(sec) {
+            if (!sec || isNaN(sec)) return "00:00";
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = Math.floor(sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        // ---------- 3. दान फॉर्म सिस्टम ----------
+        function openDonationModal(source) {
+            if (source !== 'aarti-complete' && isAartiRunning && !isPaused) {
+                return;
+            }
+
+            modal.classList.add('active');
+            clearAmountSelection();
+            customAmountInput.value = '';
+            validationMsg.textContent = '';
+        }
+
+        function closeDonationModal() {
+            modal.classList.remove('active');
+        }
+
+        function selectAmount(btn) {
+            document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            customAmountInput.value = btn.dataset.amount;
+            validationMsg.textContent = '';
+        }
+
+        function clearAmountSelection() {
+            document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+            validationMsg.textContent = '';
+        }
+
+        function handleProceedDonate() {
+            const customVal = customAmountInput.value.trim();
+            const amount = parseFloat(customVal);
+
+            if (!customVal || isNaN(amount) || amount <= 0) {
+                validationMsg.textContent = '⚠️ कृपया सही दान राशि दर्ज करें (शून्य या नकारात्मक नहीं)।';
+                return;
+            }
+            validationMsg.textContent = '';
+
+            initiatePaymentPlaceholder(amount);
+        }
+
+        /**
+         * 🔒 FUTURE PAYMENT PLACEHOLDER (राधा-कृष्ण मंदिर के लिए)
+         */
+        function initiatePaymentPlaceholder(amount) {
+            console.log(`[Radha-Krishna Mandir Payment Placeholder] Amount: ₹${amount}`);
+
+            alert(`🙏 राधे राधे!\n\nआपने ${CONFIG.templeName} के लिए ₹${amount} का दान चुना है।\n\n(अभी Payment Gateway जुड़ा नहीं है, यह केवल Frontend है।)`);
+
+            closeDonationModal();
+        }
+
+        // ---------- 4. एक्स्ट्रा फीचर्स ----------
+        function stopAllSounds() {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+
+        function playBellSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 1.5);
+                gain.gain.setValueAtTime(0.4, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 1.5);
+            } catch (e) { console.warn('Bell sound error:', e); }
+        }
+
+        function playShankhSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, ctx.currentTime);
+                osc.frequency.linearRampToValueAtTime(330, ctx.currentTime + 1);
+                osc.frequency.linearRampToValueAtTime(220, ctx.currentTime + 2);
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 2);
+            } catch (e) { console.warn('Shankh sound error:', e); }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => console.warn(err));
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function toggleBhaktiMode() {
+            bhaktiModeOn = !bhaktiModeOn;
+            if (bhaktiModeOn) {
+                bhaktiModeBtn.classList.remove('off');
+                bhaktiStatus.textContent = 'ON';
+                petalsContainer.style.display = 'block';
+            } else {
+                bhaktiModeBtn.classList.add('off');
+                bhaktiStatus.textContent = 'OFF';
+                petalsContainer.style.display = 'none';
+            }
+        }
+
+        // ---------- 5. इवेंट बाइंडिंग ----------
+        aartiBtn.addEventListener('click', startAarti);
+        playPauseBtn.addEventListener('click', togglePlayPause);
+        stopBtn.addEventListener('click', stopAarti);
+        progress.addEventListener('input', seekAudio);
+        volume.addEventListener('input', changeVolume);
+
+        audio.addEventListener('timeupdate', updateProgress);
+        audio.addEventListener('loadedmetadata', updateDuration);
+        audio.addEventListener('ended', onAartiEnded);
+
+        // 3 तरीके से दान फॉर्म खुलेगा
+        donationBox.addEventListener('click', () => openDonationModal('box'));
+        idolHotspot.addEventListener('click', () => openDonationModal('idol'));
+
+        closeModalBtn.addEventListener('click', closeDonationModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeDonationModal();
+        });
+
+        document.querySelectorAll('.amount-btn').forEach(btn => {
+            btn.addEventListener('click', () => selectAmount(btn));
+        });
+
+        customAmountInput.addEventListener('input', () => clearAmountSelection());
+        proceedDonateBtn.addEventListener('click', handleProceedDonate);
+
+        document.getElementById('bellBtn').addEventListener('click', playBellSound);
+        document.getElementById('shankhBtn').addEventListener('click', playShankhSound);
+        document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
+        bhaktiModeBtn.addEventListener('click', toggleBhaktiMode);
+
+        // ---------- 6. पेज लोड होने पर ----------
+        window.addEventListener('load', () => {
+            console.log('🦚 राधे राधे - राधा-कृष्ण मंदिर तैयार है।');
+            audio.addEventListener('error', () => {
+                console.warn('राधा-कृष्ण आरती ऑडियो फाइल नहीं मिली। कृपया audio/radha-krishna-aarti.mp3 जांचें।');
+            });
+        });
+    </script>
+
+</body>
+</html>
